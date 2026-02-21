@@ -1,0 +1,27 @@
+﻿@model List<ExcOrganizator.Models.Trip>
+@{
+    Layout = "_Layout";
+}
+
+<h2>Моите екскурзии</h2>
+
+@if (!Model.Any())
+{
+    <p>Все още нямате записани екскурзии.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var t in Model)
+        {
+            <div class="col-md-4">
+                <div class="card trip-card p-3">
+                    <h5>@t.Title</h5>
+                    <h6 class="text-muted">@t.Location</h6>
+                    <p>@t.TripDate.ToShortDateString()</p>
+                    <a href="/Trips/Cancel/@t.Id" class="btn btn-sm btn-danger">Откажи</a>
+                </div>
+            </div>
+        }
+    </div>
+}

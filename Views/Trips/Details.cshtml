@@ -1,0 +1,15 @@
+﻿@model ExcOrganizator.Models.Trip
+@{
+    Layout = "_Layout";
+}
+
+<div class="card p-4 mb-3 trip-card">
+    <h2>@Model.Title</h2>
+    <h5 class="text-muted">@Model.Location</h5>
+    <p class="mt-3">@Model.Description</p>
+    <p><strong>Цена:</strong> @Model.Price лв</p>
+    <p><strong>Дата:</strong> @Model.TripDate.ToShortDateString()</p>
+
+    <a href="/Trips/Book/@Model.Id" class="btn btn-custom me-2">Запиши се</a>
+    <a href="/Trips/Index" class="btn btn-outline-secondary">Обратно към списъка</a>
+</div>

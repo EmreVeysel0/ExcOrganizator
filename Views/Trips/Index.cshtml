@@ -1,0 +1,21 @@
+﻿@model List<ExcOrganizator.Models.Trip>
+@{
+    Layout = "_Layout";
+}
+
+<h2>Екскурзии</h2>
+
+<div class="row">
+    @foreach (var t in Model)
+    {
+        <div class="col-md-4">
+            <div class="card trip-card p-3">
+                <h5 class="card-title">@t.Title</h5>
+                <h6 class="card-subtitle mb-2 text-muted">@t.Location</h6>
+                <p class="card-text"><strong>@t.Price лв</strong> | @t.TripDate.ToShortDateString()</p>
+                <a href="/Trips/Details/@t.Id" class="btn btn-sm btn-custom">Детайли</a>
+                <a href="/Trips/Book/@t.Id" class="btn btn-sm btn-outline-primary">Запиши се</a>
+            </div>
+        </div>
+    }
+</div>
